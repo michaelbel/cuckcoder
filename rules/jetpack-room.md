@@ -8,6 +8,8 @@ paths:
 
 - В интерфейсах DAO размещай все обычные методы `fun` перед любыми методами `suspend fun`.
 - При изменении таблиц или entity базы данных Room всегда увеличивай `AppDatabase.DATABASE_VERSION`.
+- Не создавай ручные `Migration` или `AutoMigration` и не регистрируй их. При изменении схемы
+  повышай версию базы данных и используй `fallbackToDestructiveMigration`.
 - Держи Room-объекты в алфавитном порядке (A–Z) в списке `entities` аннотации `@Database`, в
   объявлениях `abstract fun ...Dao()` внутри `AppDatabase` и в `@Provides`-методах, поставляющих DAO
   в DI-модуле. При добавлении, изменении или удалении entity либо DAO проверяй и восстанавливай этот
